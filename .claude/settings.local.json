@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet new:*)",
+      "Bash(mkdir -p src/KycService.Api src/KycService.Application src/KycService.Domain src/KycService.Infrastructure)",
+      "Bash(mkdir -p tests/KycService.UnitTests tests/KycService.IntegrationTests tests/KycService.ArchitectureTests)",
+      "Bash(dotnet:*)",
+      "Bash(mkdir -p src/KycService.Domain/Common src/KycService.Domain/Aggregates/KycCase/DomainEvents src/KycService.Domain/Aggregates/AmlAlert src/KycService.Domain/ValueObjects src/KycService.Domain/Rules src/KycService.Domain/Exceptions)",
+      "Bash(mkdir -p src/KycService.Application/Common/Behaviors src/KycService.Application/Common/Interfaces src/KycService.Application/Features/KycCase/Commands src/KycService.Application/Features/KycCase/Queries src/KycService.Application/Features/DocumentVerification/Commands src/KycService.Application/Features/LivenessCheck/Commands src/KycService.Application/Features/SanctionsScreening/Commands src/KycService.Application/Features/SanctionsScreening/Queries src/KycService.Application/Features/RiskScoring/Commands src/KycService.Application/Features/RiskScoring/Queries src/KycService.Application/Features/AmlAlerts/Commands src/KycService.Application/Features/AmlAlerts/Queries)",
+      "Bash(mkdir -p src/KycService.Infrastructure/Persistence/EfCore/Configurations src/KycService.Infrastructure/Persistence/EfCore/Repositories src/KycService.Infrastructure/Persistence/Dapper src/KycService.Infrastructure/ExternalServices src/KycService.Infrastructure/Storage src/KycService.Infrastructure/Messaging/Kafka/Consumers src/KycService.Infrastructure/Messaging/Kafka/Publishers)",
+      "Bash(mkdir -p src/KycService.Api/Endpoints src/KycService.Api/Middleware src/KycService.Api/Extensions)",
+      "Bash(mkdir -p tests/KycService.UnitTests/Domain tests/KycService.UnitTests/Application tests/KycService.IntegrationTests/Api tests/KycService.IntegrationTests/Persistence tests/KycService.ArchitectureTests)",
+      "Bash(ls D:/workspace/banking_training_new/backend-kyc-service/*.sln)",
+      "Bash(sed -i 's/^- \\\\[ \\\\] Create solution file \\(KycService.sln\\)/- [x] Create solution file \\(KycService.slnx\\)/' TASKS.md)",
+      "Bash(sed -i 's/^- \\\\[ \\\\] Create Directory/- [x] Create Directory/g' TASKS.md)",
+      "Bash(sed -i 's/^- \\\\[ \\\\] Create src\\\\//- [x] Create src\\\\//g' TASKS.md)",
+      "Bash(sed -i 's/^- \\\\[ \\\\] Create tests\\\\//- [x] Create tests\\\\//g' TASKS.md)",
+      "Bash(sed -i 's/^- \\\\[ \\\\] Configure project references/- [x] Configure project references/' TASKS.md)"
+    ]
+  }
+}

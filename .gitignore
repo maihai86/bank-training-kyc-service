@@ -1,0 +1,421 @@
+# This file is a comprehensive .gitignore for the backend-kyc-service project.
+# It covers .NET/C# projects, build artifacts, IDE files, OS-specific files, and sensitive data.
+
+# Build & Compilation
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.so
+*.dylib
+*.runtimeconfig.json
+*.runtimeconfig.dev.json
+*.deps.json
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+!packages/repositories.config
+
+# Test Results
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+.coverage/
+OpenCover/
+
+# Entity Framework
+Migrations/*.cs
+!Migrations/[0-9]*/
+*.efcoreidentity
+appsettings.*.local.json
+
+# Temporary Files
+*.tmp
+*.temp
+*.log
+*.log.*
+*.bak
+*.backup
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+*.user
+*.suo
+*.sln.docstates
+.vs/
+.vsversioninfo.h
+
+# OS-specific
+.DS_Store
+.DS_Store?
+._*
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Docker
+docker-compose.override.yml
+.dockerignore
+
+# Environment & Configuration (NEVER commit these!)
+.env
+.env.local
+.env.*.local
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+user-secrets.json
+secrets/
+
+# Keycloak Secrets (strictly forbidden)
+keycloak/*.pem
+keycloak/*.jks
+keycloak/*.p12
+keycloak/realm-export.json
+
+# Database & Local Infrastructure
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+postgres/
+redis/
+pgdata/
+redisdata/
+
+# Coverage & Code Analysis
+coverage/
+coveragereport/
+.coverage/
+.codecov.yml
+sonarqube-analysis/
+CodeAnalysisLog.xml
+
+# Package Managers & Lock Files (optional — uncomment if using)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# Build Output
+dist/
+build/
+publish/
+PublishProfiles/
+
+# Rider (JetBrains .NET IDE)
+.idea/
+*.sln.iml
+*.DotSettings.user
+
+# Visual Studio for Mac
+.vscode/
+.vs/
+*.userprefs
+*.usertasks
+
+# Miscellaneous
+.classpath
+.project
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# User-specific files
+launchSettings.json
+
+# BenchmarkDotNet
+BenchmarkDotNet.Artifacts/
+
+# Built application files & resources
+*.apk
+*.ap_
+*.aab
+
+# Generated protobuf files (if used)
+*.pb.go
+*.pb.cc
+
+# OpenCover reports
+opencoverage/
+
+# Profiling & Performance
+prof/
+trace/
+perf/
+*.dmprof
+
+# Dependency directories (use this for installed packages)
+.nuget/packages/
+.nuget/NuGet.Config
+
+# ANTLR Generated Files (if used)
+grun
+antlr4-python3-runtime/
+
+# Debugging
+.lldbinit
+.gdbinit
+.gdb_history
+
+# Crash dumps
+crash_dump_*
+
+# Build logs
+msbuild.log
+msbuild.err
+msbuild.wrn
+
+# API Documentation (generated — can be regenerated)
+wwwroot/swagger/
+swagger-ui/
+
+# Temporary test artifacts
+*.vstest.console.*.log
+
+# IntelliJ IDEA
+*.iml
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/inspectionProfiles/
+
+# AWS (if deploying to AWS)
+.aws/
+
+# Azure (if deploying to Azure)
+.azure/
+.publishsettings
+*.publishsettings
+
+# GCP (if deploying to GCP)
+.gcp/
+google-cloud-sdk/
+
+# Local Git Hooks
+.git/hooks/pre-commit-local
+.git/hooks/post-merge-local
+
+# Terraform & Infrastructure as Code (if used)
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Kubernetes (if using)
+k8s/secrets/
+*.kube
+
+# Certificates & Keys (CRITICAL)
+*.pem
+*.key
+*.crt
+*.pfx
+*.p12
+*.jks
+ssl/
+certs/
+
+# Vault & Secrets
+vault/
+.vault-token
+
+# CI/CD Artifacts
+.github/workflows/artifacts/
+.gitlab-ci/artifacts/
+
+# Debugging symbols (optional — may want to keep these)
+# *.pdb
+
+# Generated Documentation (can be regenerated)
+docs/api/generated/
+docs/swagger/
+
+# Node dependencies (if using any Node tools in the stack)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Python (if using any Python tools)
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+env/
+
+# JetBrains Rider
+.idea_modules/
+*.iml
+*.iws
+*.ipr
+
+# VS Code extensions cache
+extensions.json
+
+# Local development artifacts
+local/
+temp/
+tmp/
+
+# Backup files
+*.bak
+*.backup
+*backup*
+*.old
+
+# Patch files
+*.patch
+*.diff
+
+# Git merge/conflict files
+*.orig
+*.rej
+
+# macOS bundle signatures
+.DS_Store
+.AppleDouble
+.LSOverride
+*.bundle
+
+# Compiled Python
+*.pyc
+*.pyo
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Pytest
+.pytest_cache/
+
+# Coverage.py
+.coverage
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff (if used)
+*.log
+local_settings.py
+
+# Flask stuff (if used)
+instance/
+.webassets-cache
+
+# Scrapy stuff (if used)
+.scrapy
+
+# Sphinx documentation (if used)
+docs/_build/
+
+# PyBuilder
+target/
+
+# Jupyter Notebook (if used)
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# celery beat schedule file
+celerybeat-schedule
+
+# SageMath parsed files
+*.sage.py
+
+# Environments (Node, Python, etc.)
+.env
+.venv
+env/
+venv/
+ENV/
+build-env/
+
+# IDE settings per user
+.idea/
+*.swp
+*.swo
+*~
+
+# Application Logs
+logs/
+*.log
+
+# Audio & Video Temporary Files
+*.swf
+*.flv
+
+# Bluetooth Files
+.bluetooth/
+
+# iOS
+.xcworkspace/
+xcuserdata/
+*.xcarchive
+*.ipa
+
+# Android
+.gradle/
+local.properties
+.Android/
+gen/
+
+# Session Files
+*.session
+
+# SQLite
+*.sqlite-wal
+*.sqlite-shm
+
+# Temporary User Data
+.user
+.userdata
+
+# Generated Files (can regenerate)
+Generated_Code/
+CodeGen/
+CodeGenerator/
+generated/
+
+# Misc
+.cache/
+.tmp/
+*.cache

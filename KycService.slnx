@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/KycService.Api/KycService.Api.csproj" />
+    <Project Path="src/KycService.Application/KycService.Application.csproj" />
+    <Project Path="src/KycService.Domain/KycService.Domain.csproj" />
+    <Project Path="src/KycService.Infrastructure/KycService.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/KycService.ArchitectureTests/KycService.ArchitectureTests.csproj" />
+    <Project Path="tests/KycService.IntegrationTests/KycService.IntegrationTests.csproj" />
+    <Project Path="tests/KycService.UnitTests/KycService.UnitTests.csproj" />
+  </Folder>
+</Solution>

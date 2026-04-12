@@ -1,0 +1,6 @@
+@KycService.Api_HostAddress = http://localhost:5207
+
+GET {{KycService.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
