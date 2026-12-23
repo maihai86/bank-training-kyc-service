@@ -94,6 +94,8 @@ kycGroup.MapGroup("/cases")
 kycGroup.MapGroup("/alerts")
     .MapAlertEndpoints();
 
+app.MapDevToolsEndpoints();
+
 // Health endpoints
 app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false });
 app.MapHealthChecks("/health/ready", new HealthCheckOptions { Predicate = h => h.Tags.Contains("ready") });

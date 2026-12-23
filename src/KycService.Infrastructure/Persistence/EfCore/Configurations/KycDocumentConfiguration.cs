@@ -14,7 +14,7 @@ public sealed class KycDocumentConfiguration : IEntityTypeConfiguration<KycCase>
             doc.WithOwner().HasForeignKey("kyc_case_id");
             doc.HasKey(d => d.Id);
 
-            doc.Property(d => d.Id).HasColumnName("id");
+            doc.Property(d => d.Id).HasColumnName("id").ValueGeneratedNever();
             doc.Property(d => d.DocumentType).HasColumnName("document_type").HasConversion<string>();
             doc.Property(d => d.FileRef).HasColumnName("file_ref");
             doc.Property(d => d.ExtractedName).HasColumnName("extracted_name");
