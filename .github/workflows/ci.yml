@@ -1,0 +1,43 @@
+# Pipeline dùng chung ở maihai86/bank-training-platform, ghim theo commit SHA.
+name: ci
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:   # build lại image để lấy bản vá CVE mà không cần đổi code
+
+# PR: huỷ run cũ. master: mỗi run một group để không run nào bị thay thế khi đang chờ
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: maihai86/bank-training-platform/.github/workflows/build-dotnet.yml@a51442f9979d33f8f75ac0a5e80d69d58c81a969
+    with:
+      service: kyc-service
+      solution: KycService.slnx
+      project: src/KycService.Api/KycService.Api.csproj
+
+  code-scan:
+    uses: maihai86/bank-training-platform/.github/workflows/code-scan.yml@a51442f9979d33f8f75ac0a5e80d69d58c81a969
+    permissions:
+      contents: read
+      security-events: write
+    with:
+      language: csharp
+
+  image:
+    needs: build
+    uses: maihai86/bank-training-platform/.github/workflows/image.yml@a51442f9979d33f8f75ac0a5e80d69d58c81a969
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      security-events: write
+    with:
+      service: kyc-service

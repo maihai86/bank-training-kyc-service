@@ -147,8 +147,9 @@ dotnet publish -c Release -o ./publish src/KycService.Api/KycService.Api.csproj
 ### Xây dựng Docker Image
 
 ```bash
-docker build -t kyc-service:latest .
-docker run -p 5002:5002 kyc-service:latest
+dotnet publish src/KycService.Api/KycService.Api.csproj -c Release -o publish
+docker build -t kyc-service:latest -f Dockerfile publish
+docker run -p 5002:8080 kyc-service:latest
 ```
 
 ### Cấu hình
