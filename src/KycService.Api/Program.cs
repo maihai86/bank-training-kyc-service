@@ -1,3 +1,5 @@
+using KycService.Infrastructure.Persistence.EfCore;
+using Microsoft.EntityFrameworkCore;
 using FluentValidation;
 using KycService.Api.Endpoints;
 using KycService.Api.Extensions;
@@ -71,6 +73,14 @@ builder.Services.AddHealthChecks()
         tags: ["ready"]);
 
 var app = builder.Build();
+
+// Job migration lúc deploy: chạy migration rồi thoát, không mở cổng, không nối Kafka.
+if (args.Contains("--migrate"))
+{
+    await using var scope = app.Services.CreateAsyncScope();
+    await scope.ServiceProvider.GetRequiredService<KycDbContext>().Database.MigrateAsync();
+    return;
+}
 
 // Middleware pipeline
 app.UseMiddleware<CorrelationIdMiddleware>();
