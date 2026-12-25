@@ -137,6 +137,14 @@ dotnet ef database update \
   --startup-project src/KycService.Api
 ```
 
+### Run migrations at deploy time
+
+The deploy job runs the service image itself with `--migrate`: it applies pending migrations, then exits without opening a port or connecting to Kafka.
+
+```bash
+dotnet KycService.Api.dll --migrate
+```
+
 ## Publish
 
 ### Build Release Package
